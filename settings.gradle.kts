@@ -9,10 +9,10 @@ pluginManagement {
 include(":app", ":libsuperuser", ":lib")
 
 include(":ui")
-project(":ui").projectDir = file("D:/walhalla/sdk/UI/ui/")
+project(":ui").projectDir = file("G:\\Android\\WalhallaUI\\features\\ui/")
 
 include(":wads")
-project(":wads").projectDir = file("D:/walhalla/sdk/UI/wads/")
+project(":wads").projectDir = file("G:\\Android\\WalhallaUI\\features\\wads/")
 
 include(":threader")
-project(":threader").projectDir = file("D:/walhalla/sdk/multithreader/threader/")
+project(":threader").projectDir = file("G:\\Android\\multithreader\\threader/")
