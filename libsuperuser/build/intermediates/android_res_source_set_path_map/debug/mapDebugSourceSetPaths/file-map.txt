@@ -1,9 +1,0 @@
-eu.chainfire.libsuperuser-pngs-0 G:\Android\FW-ddumper\libsuperuser\build\generated\res\pngs\debug
-eu.chainfire.libsuperuser-updated_navigation_xml-1 G:\Android\FW-ddumper\libsuperuser\build\generated\updated_navigation_xml\debug
-eu.chainfire.libsuperuser-mergeDebugResources-2 G:\Android\FW-ddumper\libsuperuser\build\intermediates\incremental\debug\mergeDebugResources\merged.dir
-eu.chainfire.libsuperuser-mergeDebugResources-3 G:\Android\FW-ddumper\libsuperuser\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir
-eu.chainfire.libsuperuser-debug-4 G:\Android\FW-ddumper\libsuperuser\build\intermediates\merged_res\debug\mergeDebugResources
-eu.chainfire.libsuperuser-debug-5 G:\Android\FW-ddumper\libsuperuser\build\intermediates\packaged_res\debug\packageDebugResources
-eu.chainfire.libsuperuser-libsuperuser-6 G:\Android\FW-ddumper\libsuperuser\res
-eu.chainfire.libsuperuser-debug-7 G:\Android\FW-ddumper\libsuperuser\src\debug\res
-gradleHome-0 G:\Android\gradle-user-home
