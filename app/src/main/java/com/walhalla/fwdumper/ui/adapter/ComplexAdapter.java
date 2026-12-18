@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.walhalla.common.FileUtil;
@@ -184,11 +185,11 @@ public class ComplexAdapter
 
             holder.name.setText(fileName);
             if (operation.isDirectory()) {
-//                holder.name.setCompoundDrawables(bin, null, null, null);
                 holder.dot.setBackgroundColor(colorzz[0]);
+                holder.kind.setImageResource(R.drawable.ic_kind_folder);
             } else {
-//                holder.name.setCompoundDrawables(img, null, null, null);
                 holder.dot.setBackgroundColor(colorzz[1]);
+                holder.kind.setImageResource(R.drawable.ic_kind_file);
             }
             holder.location.setText(operation.getLocation());
             holder.info.setText(operation.getInfo());
@@ -206,11 +207,11 @@ public class ComplexAdapter
 
             holder.name.setText(name);
             if (operation.isDirectory()) {
-//                holder.name.setCompoundDrawables(bin, null, null, null);
                 holder.dot.setBackgroundColor(colorzz[0]);
+                holder.kind.setImageResource(R.drawable.ic_kind_folder);
             } else {
-//                holder.name.setCompoundDrawables(img, null, null, null);
                 holder.dot.setBackgroundColor(colorzz[1]);
+                holder.kind.setImageResource(R.drawable.ic_kind_file);
             }
             holder.location.setText(operation.getLocation());
         }
@@ -256,6 +257,7 @@ public class ComplexAdapter
         private ChildItemClickListener listener;
 
         private View dot;
+        private ImageView kind;
         private TextView name;
         private TextView location;
 
@@ -267,6 +269,7 @@ public class ComplexAdapter
             name = view.findViewById(R.id.tv_block_name);
             location = view.findViewById(R.id.tv_block_location);
             dot = view.findViewById(R.id.dot);
+            kind = view.findViewById(R.id.iv_kind);
 
             view.findViewById(R.id.btn_create_dump_to_sd).setOnClickListener(this);
             view.findViewById(R.id.btn_create_dump_to_adb).setOnClickListener(this);
@@ -300,6 +303,7 @@ public class ComplexAdapter
         private ChildItemClickListener listener;
 
         private View dot;
+        private ImageView kind;
         private TextView name;
         private TextView location;
         private TextView info;
@@ -312,6 +316,7 @@ public class ComplexAdapter
             name = view.findViewById(R.id.tv_block_name);
             location = view.findViewById(R.id.tv_block_location);
             dot = view.findViewById(R.id.dot);
+            kind = view.findViewById(R.id.iv_kind);
             info = view.findViewById(R.id.info);
             id = view.findViewById(R.id.id);
             view.findViewById(R.id.btn_create_dump_to_sd).setOnClickListener(this);

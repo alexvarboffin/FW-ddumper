@@ -35,6 +35,8 @@ import com.walhalla.fwdumper.ui.fragment.RecyclerFragment;
 
 import java.util.ArrayList;
 
+import androidx.fragment.app.FragmentManager;
+
 /**
  * Created by combo on 12/29/2017.
  */
@@ -45,8 +47,10 @@ public class BlockListFragment
 
 
     private static final String TAG = "@@@";
+    private static final String LS_PREFIX = "ls -la ";
     private DumperManager mDumperManager;
     private FragmentBlocksListBinding mBinding;
+    private final ArrayList<String> navigation = new ArrayList<>();
 
 
     @Override
@@ -107,6 +111,9 @@ public class BlockListFragment
 //        getChildFragmentManager().beginTransaction()
 //                .add(R.id.fl_container, null, "@tag");
 
+        mBinding.btnPathBack.setOnClickListener(v -> navigateBack());
+        bindPathBar();
+
         exec(0);
 
 
@@ -163,10 +170,55 @@ public class BlockListFragment
 
     @Override
     public void showData(ArrayList<Obj> data) {
+        showListing(data, null, true);
+    }
+
+    public void showListing(ArrayList<Obj> data, String command, boolean push) {
+        if (mBinding == null) {
+            return;
+        }
+        if (!push) {
+            getChildFragmentManager().popBackStackImmediate(
+                    null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+            navigation.clear();
+        }
+        navigation.add(pathLabel(command));
+        bindPathBar();
         getChildFragmentManager().beginTransaction()
                 .addToBackStack(null)
                 .replace(mBinding.mainContainer.getId(), RecyclerFragment.newInstance(data), "@tag")
                 .commit();
+    }
+
+    public boolean navigateBack() {
+        if (navigation.size() <= 1) {
+            return false;
+        }
+        navigation.remove(navigation.size() - 1);
+        getChildFragmentManager().popBackStack();
+        bindPathBar();
+        return true;
+    }
+
+    private void bindPathBar() {
+        if (mBinding == null) {
+            return;
+        }
+        String path = navigation.isEmpty() ? "" : navigation.get(navigation.size() - 1);
+        mBinding.tvCurrentPath.setText(path);
+        boolean canBack = navigation.size() > 1;
+        mBinding.btnPathBack.setEnabled(canBack);
+        mBinding.btnPathBack.setAlpha(canBack ? 1f : 0.3f);
+    }
+
+    private static String pathLabel(String command) {
+        if (command == null) {
+            return "";
+        }
+        if (command.startsWith(LS_PREFIX)) {
+            return command.substring(LS_PREFIX.length()).trim();
+        }
+        return command;
     }
 
 }

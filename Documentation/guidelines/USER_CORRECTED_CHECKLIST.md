@@ -25,3 +25,15 @@
   Verify: `gradlew.bat help` не пишет `Could not find com.jfrog.bintray.gradle:gradle-bintray-plugin:1.6` и не пишет `http-builder:0.7.2`.
 - [x] B4 — Fabric в модуле `app` закомментирован: classpath `io.fabric.tools:gradle:1.29.0`, `apply(plugin = "io.fabric")` и репозиторий `https://maven.fabric.io/public`. Плагин не резолвится, `maven.fabric.io` отвечает 403.
   Verify: в `app/build.gradle.kts` эти три места в комментариях. `gradlew.bat help` не пишет `Could not find io.fabric.tools:gradle:1.29.0`.
+
+## D. Данные
+
+- [x] D1 — Вкладка `/dev/` разбирает `ls -la` новой регуляркой. Старая `^(\\w*----|\\w*-\\w)(.*)\\s{1}(\\S*)\\s{1}(\\S*)$` остаётся в комментарии. В список не попадают `total`, `.` и `..`. Ссылка берёт путь после `->`. Каталогом считается только строка с правами на `d`.
+  Verify: `Data.LaCommand.parseResult` в `lib/src/main/java/com/walhalla/data/Data.java`. На строке `lrwxrwxrwx ... param -> /dev/block/by-name/param` имя `param`, location `/dev/block/by-name/param`.
+
+## U. UI / UX
+
+- [x] U1 — В строке списка `/dev/` слева от имени есть иконка: папка `ic_kind_folder` для каталога, лист `ic_kind_file` для остальных записей.
+  Verify: `item_dev_block_ls.xml` и `item_dev_block.xml` содержат `iv_kind`. `ComplexAdapter` ставит `R.drawable.ic_kind_folder`, когда `isDirectory()`, иначе `R.drawable.ic_kind_file`.
+- [x] U2 — Над списком вкладки `/dev/` показан текущий путь навигации и кнопка «Назад». Кнопка и системная «Назад» на этой вкладке возвращают предыдущий каталог. На корневом пути кнопка неактивна.
+  Verify: `fragment_blocks_list.xml` — `tv_current_path` и `btn_path_back`. Клик по каталогу меняет текст пути на его location. `BlockListFragment.navigateBack` снимает последний путь.

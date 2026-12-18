@@ -332,32 +332,45 @@ public class Data {
         public ArrayList<Obj> parseResult(List<String> result) {
 
             boolean success = false;
-            Pattern pattern = Pattern
-                    .compile("^(\\w*----|\\w*-\\w)(.*)\\s{1}(\\S*)\\s{1}(\\S*)$", Pattern.DOTALL);
+            // Pattern pattern = Pattern
+            //         .compile("^(\\w*----|\\w*-\\w)(.*)\\s{1}(\\S*)\\s{1}(\\S*)$", Pattern.DOTALL);
+            // perms, date time, name, optional symlink target
+            Pattern pattern = Pattern.compile(
+                    "^([bcdlsp-][rwxstST-]{9}[+.]?)\\s+\\d+\\s+\\S+\\s+\\S+\\s+.*?\\s+"
+                            + "(\\d{4}-\\d{2}-\\d{2}\\s+\\d{2}:\\d{2})\\s+"
+                            + "(\\S+)(?:\\s+->\\s+(\\S+))?\\s*$");
 
             ArrayList<Obj> objects = new ArrayList<>();
 
-            String name;
-            String location;
-            String info;
-
+            String listedDir = getCommand().replaceFirst("^ls -la\\s+", "").trim();
+            if (listedDir.endsWith("/")) {
+                listedDir = listedDir.substring(0, listedDir.length() - 1);
+            }
 
             for (String content : result) {
                 Matcher matcher = pattern.matcher(content.trim());
-
-                while (matcher.find()) {
-                    name = matcher.group(4);
-                    location = "/dev/block/" + name;
-                    info = matcher.group(1)
-                            + " " + matcher.group(2)
-                            + " " + matcher.group(3);
-
-//                        boolean nnnn = new File(location).isDirectory();
-//                        Log.i(TAG, location + ":" + nnnn+":"+new File(location).isFile());
-
-                    objects.add(new LsObj(location, name, info, true));
-                    success = true;
+                if (!matcher.find()) {
+                    continue;
                 }
+                String perms = matcher.group(1);
+                String when = matcher.group(2);
+                String name = matcher.group(3);
+                String target = matcher.group(4);
+                if (".".equals(name) || "..".equals(name)) {
+                    continue;
+                }
+
+                String location;
+                if (target != null && target.startsWith("/")) {
+                    location = target;
+                } else if (target != null) {
+                    location = listedDir + "/" + target;
+                } else {
+                    location = listedDir + "/" + name;
+                }
+                String info = perms + " " + when;
+                objects.add(new LsObj(location, name, info, perms.charAt(0) == 'd'));
+                success = true;
             }
 
             if (objects.isEmpty() && !success) {

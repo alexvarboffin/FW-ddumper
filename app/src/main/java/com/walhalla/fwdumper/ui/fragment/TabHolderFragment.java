@@ -122,10 +122,23 @@ public class TabHolderFragment extends BaseFragment
      * @param data
      */
     public void priWntList(ArrayList<Obj> data) {
-        BlockListFragment bl = (BlockListFragment) getChildFragmentManager().getFragments().get(1);
+        showBlockList(data, null, true);
+    }
+
+    public void showBlockList(ArrayList<Obj> data, String command, boolean push) {
+        BlockListFragment bl = blockList();
         if (bl != null) {
-            bl.showData(data);
+            bl.showListing(data, command, push);
         }
+    }
+
+    private BlockListFragment blockList() {
+        for (Fragment fragment : getChildFragmentManager().getFragments()) {
+            if (fragment instanceof BlockListFragment) {
+                return (BlockListFragment) fragment;
+            }
+        }
+        return null;
     }
 
     public void printList(Obj object) {
@@ -180,8 +193,13 @@ public class TabHolderFragment extends BaseFragment
     }
 
     public boolean onBackPressed() {
-        Fragment baseFragment = getChildFragmentManager()
-                .getFragments().get(mSelected);
+        if (mPagerAdapter == null || mSelected != 1) {
+            return false;
+        }
+        Fragment page = mPagerAdapter.getItem(1);
+        if (page instanceof BlockListFragment) {
+            return ((BlockListFragment) page).navigateBack();
+        }
         return false;
     }
 }

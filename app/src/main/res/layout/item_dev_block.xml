@@ -31,13 +31,25 @@
             tools:text="0" />
 
 
+        <ImageView
+            android:id="@+id/iv_kind"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="8dp"
+            android:layout_marginLeft="8dp"
+            android:layout_toEndOf="@id/dot"
+            android:layout_toRightOf="@id/dot"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_kind_file" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_toEndOf="@id/dot"
+            android:layout_toEndOf="@id/iv_kind"
             android:layout_toLeftOf="@id/ll_control"
-            android:layout_toRightOf="@id/dot"
+            android:layout_toRightOf="@id/iv_kind"
             android:layout_toStartOf="@id/ll_control"
             android:orientation="vertical"
             android:paddingEnd="0dp"

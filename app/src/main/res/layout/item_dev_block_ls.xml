@@ -30,14 +30,28 @@
             android:includeFontPadding="false"
             android:lineSpacingExtra="0dp"/>
 
+        <ImageView
+            android:id="@+id/iv_kind"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="8dp"
+            android:layout_marginLeft="8dp"
+            android:layout_toEndOf="@id/dot"
+            android:layout_toRightOf="@id/dot"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_kind_file" />
+
         <TextView
             tools:text="9999"
             android:id="@+id/id"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_toEndOf="@id/dot"
-            android:layout_toRightOf="@id/dot"
+            android:layout_marginStart="8dp"
+            android:layout_marginLeft="8dp"
+            android:layout_toEndOf="@id/iv_kind"
+            android:layout_toRightOf="@id/iv_kind"
             android:includeFontPadding="false"
             android:lineSpacingExtra="0dp"/>
 

@@ -296,7 +296,7 @@ public class MainActivity extends AppCompatActivity
                     list.add(new Obj(sb.toString()));
                 }
 
-                printOutput(list);
+                printBlockList(list, shellCommand.getCommand(), b);
             }
 
             @Override
@@ -624,6 +624,14 @@ public class MainActivity extends AppCompatActivity
             f.println(output);
         }
         Log.i(TAG, "consoleLog: " + output);
+    }
+
+    private void printBlockList(ArrayList<Obj> list, String command, boolean push) {
+        TabHolderFragment fragment = (TabHolderFragment) getSupportFragmentManager()
+                .findFragmentByTag(TAG_TAB_HOLDER_FRAGMENT);
+        if (fragment != null) {
+            fragment.showBlockList(list, command, push);
+        }
     }
 
     @Override
