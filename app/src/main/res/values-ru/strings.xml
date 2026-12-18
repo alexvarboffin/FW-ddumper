@@ -2,6 +2,8 @@
 <resources>
     <string name="action_open_fm">Открыть ФМ</string>
     <string name="action_settings">Настройки</string>
+    <string name="action_firmware">Сборка</string>
+    <string name="firmware_loading">Читаю свойства прошивки…</string>
     <string name="play_dialog_yes_msg">О, да, пожалуйста!</string>
     <string name="title_attention">Внимание!</string>
     <string name="create_dump_on_sd">Сохранить дамп выбранного раздела на sdcard?\nРаздел %s будет сохранен как %s

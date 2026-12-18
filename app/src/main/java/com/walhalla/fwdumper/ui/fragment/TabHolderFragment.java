@@ -21,6 +21,7 @@ import com.walhalla.fwdumper.R;
 import com.walhalla.fwdumper.databinding.FragmentTabHolderBinding;
 import com.walhalla.fwdumper.ui.adapter.SectionsPagerAdapter;
 import com.walhalla.fwdumper.ui.fragment.tab.BlockListFragment;
+import com.walhalla.fwdumper.ui.fragment.tab.FirmwareFragment;
 import com.walhalla.fwdumper.ui.fragment.tab.OutputFragment;
 import com.walhalla.fwdumper.ui.fragment.tab.SettingsPreferenceFragment;
 
@@ -75,6 +76,7 @@ public class TabHolderFragment extends BaseFragment
         mPagerAdapter = new SectionsPagerAdapter(getChildFragmentManager());
         mPagerAdapter.addFragment(new OutputFragment(), "Shell");//getString(R.string.tab_active)
         mPagerAdapter.addFragment(new BlockListFragment(), "/dev/");
+        mPagerAdapter.addFragment(new FirmwareFragment(), getString(R.string.action_firmware));
         mPagerAdapter.addFragment(ControlPanel.newInstance(), getString(R.string.action_cp));
         mPagerAdapter.addFragment(new SettingsPreferenceFragment(), getString(R.string.action_settings));
         o.setAdapter(mPagerAdapter);

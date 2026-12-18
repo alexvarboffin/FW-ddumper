@@ -16,6 +16,45 @@
             android:background="#EAEAEA"
             android:orientation="vertical">
 
+            <TextView
+                android:id="@+id/tv_device_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="12dp"
+                android:paddingLeft="12dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="12dp"
+                android:paddingRight="12dp"
+                android:textColor="#004D60"
+                android:textStyle="bold"
+                tools:text="SM-S731B · r13s" />
+
+            <TextView
+                android:id="@+id/tv_device_boot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="12dp"
+                android:paddingLeft="12dp"
+                android:paddingEnd="12dp"
+                android:paddingRight="12dp"
+                android:textSize="12sp"
+                tools:text="slot _a · verified green · locked" />
+
+            <TextView
+                android:id="@+id/tv_device_fingerprint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="middle"
+                android:maxLines="1"
+                android:paddingStart="12dp"
+                android:paddingLeft="12dp"
+                android:paddingEnd="12dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="4dp"
+                android:textColor="#767676"
+                android:textSize="11sp"
+                tools:text="samsung/r13sxxx/r13s:17/…" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

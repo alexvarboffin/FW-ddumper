@@ -18,6 +18,7 @@ import com.walhalla.domen.ShellCommand;
 import com.walhalla.domen.item.LsObj;
 import com.walhalla.domen.item.MyObj;
 import com.walhalla.domen.item.Obj;
+import com.walhalla.fwdumper.PartitionSizes;
 import com.walhalla.fwdumper.R;
 
 import java.util.ArrayList;
@@ -184,6 +185,7 @@ public class ComplexAdapter
 
 
             holder.name.setText(fileName);
+            bindSize(holder.size, operation);
             if (operation.isDirectory()) {
                 holder.dot.setBackgroundColor(colorzz[0]);
                 holder.kind.setImageResource(R.drawable.ic_kind_folder);
@@ -206,6 +208,7 @@ public class ComplexAdapter
             String name = FileUtil.fixName(operation);
 
             holder.name.setText(name);
+            bindSize(holder.size, operation);
             if (operation.isDirectory()) {
                 holder.dot.setBackgroundColor(colorzz[0]);
                 holder.kind.setImageResource(R.drawable.ic_kind_folder);
@@ -215,6 +218,20 @@ public class ComplexAdapter
             }
             holder.location.setText(operation.getLocation());
         }
+    }
+
+    private static void bindSize(TextView size, MyObj operation) {
+        if (operation.isDirectory()) {
+            size.setVisibility(View.GONE);
+            return;
+        }
+        String label = PartitionSizes.label(operation.getName(), operation.getLocation());
+        if (label == null) {
+            size.setVisibility(View.GONE);
+            return;
+        }
+        size.setVisibility(View.VISIBLE);
+        size.setText(label);
     }
 
     public void swap(List<Obj> data) {
@@ -259,6 +276,7 @@ public class ComplexAdapter
         private View dot;
         private ImageView kind;
         private TextView name;
+        private TextView size;
         private TextView location;
 
 
@@ -267,6 +285,7 @@ public class ComplexAdapter
             view.setOnClickListener(this);
             this.listener = listener;
             name = view.findViewById(R.id.tv_block_name);
+            size = view.findViewById(R.id.tv_size);
             location = view.findViewById(R.id.tv_block_location);
             dot = view.findViewById(R.id.dot);
             kind = view.findViewById(R.id.iv_kind);
@@ -305,6 +324,7 @@ public class ComplexAdapter
         private View dot;
         private ImageView kind;
         private TextView name;
+        private TextView size;
         private TextView location;
         private TextView info;
         private TextView id;
@@ -314,6 +334,7 @@ public class ComplexAdapter
             view.setOnClickListener(this);
             this.listener = listener;
             name = view.findViewById(R.id.tv_block_name);
+            size = view.findViewById(R.id.tv_size);
             location = view.findViewById(R.id.tv_block_location);
             dot = view.findViewById(R.id.dot);
             kind = view.findViewById(R.id.iv_kind);

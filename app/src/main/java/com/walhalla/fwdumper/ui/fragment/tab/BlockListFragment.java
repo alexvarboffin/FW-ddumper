@@ -23,6 +23,7 @@ import android.view.ViewGroup;
 import com.walhalla.boilerplate.domain.executor.impl.BackgroundExecutor;
 import com.walhalla.boilerplate.threading.MainThreadImpl;
 import com.walhalla.domen.ShellCommand;
+import eu.chainfire.libsuperuser.Shell;
 import com.walhalla.domen.item.Obj;
 import com.walhalla.fwdumper.Application;
 import com.walhalla.fwdumper.DumperManager;
@@ -34,6 +35,7 @@ import com.walhalla.fwdumper.ui.fragment.BaseFragment;
 import com.walhalla.fwdumper.ui.fragment.RecyclerFragment;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
@@ -121,6 +123,7 @@ public class BlockListFragment
         });
         getChildFragmentManager().addOnBackStackChangedListener(this::applyHideNoise);
         bindPathBar();
+        loadDeviceProps();
 
         exec(0);
 
@@ -227,6 +230,57 @@ public class BlockListFragment
         boolean canBack = navigation.size() > 1;
         mBinding.btnPathBack.setEnabled(canBack);
         mBinding.btnPathBack.setAlpha(canBack ? 1f : 0.3f);
+    }
+
+    private void loadDeviceProps() {
+        new Thread(() -> {
+            List<String> lines = Shell.SH.run(
+                    "getprop ro.product.model; getprop ro.product.device; "
+                            + "getprop ro.build.fingerprint; getprop ro.boot.slot_suffix; "
+                            + "getprop ro.boot.verifiedbootstate; getprop ro.boot.vbmeta.device_state");
+            if (!isAdded() || lines == null || lines.size() < 6) {
+                return;
+            }
+            String title = textOrDash(lines.get(0)) + " · " + textOrDash(lines.get(1));
+            String slot = textOrDash(lines.get(3));
+            String verified = textOrDash(lines.get(4));
+            String lock = textOrDash(lines.get(5));
+            String boot = "slot " + slot + " · verified " + verified + " · " + lock;
+            String fingerprint = lines.get(2) == null ? "" : lines.get(2).trim();
+            int bootColor = verifiedColor(verified);
+            if (getActivity() == null) {
+                return;
+            }
+            getActivity().runOnUiThread(() -> {
+                if (mBinding == null) {
+                    return;
+                }
+                mBinding.tvDeviceTitle.setText(title);
+                mBinding.tvDeviceBoot.setText(boot);
+                mBinding.tvDeviceBoot.setTextColor(bootColor);
+                mBinding.tvDeviceFingerprint.setText(fingerprint);
+            });
+        }).start();
+    }
+
+    private static String textOrDash(String value) {
+        if (value == null || value.trim().isEmpty()) {
+            return "—";
+        }
+        return value.trim();
+    }
+
+    private static int verifiedColor(String verified) {
+        if ("green".equals(verified)) {
+            return 0xFF1B7A3A;
+        }
+        if ("yellow".equals(verified) || "orange".equals(verified)) {
+            return 0xFFE65100;
+        }
+        if ("red".equals(verified)) {
+            return 0xFFB71C1C;
+        }
+        return 0xFF004D60;
     }
 
     private static String pathLabel(String command) {

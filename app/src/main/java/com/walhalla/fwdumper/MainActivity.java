@@ -740,6 +740,11 @@ public class MainActivity extends AppCompatActivity
 //
 //        return wholeoutput.toString();
 
+            try {
+                PartitionSizes.refresh();
+            } catch (RuntimeException ignored) {
+            }
+
             List<String> suResult;
             StringBuilder sb = new StringBuilder();
             suAvailable = Shell.SU.available();
