@@ -101,9 +101,7 @@ dependencies {
     implementation(project(":ui"))
     implementation(project(":wads"))
     implementation(project(":threader"))
-    implementation("com.google.android.gms:play-services-ads:24.9.0") {
-        exclude(group = "com.android.support")
-    }
+    implementation(libs.play.services.ads)
     implementation(libs.play.services.ads.base)
     implementation(libs.firebase.ads)
 }
