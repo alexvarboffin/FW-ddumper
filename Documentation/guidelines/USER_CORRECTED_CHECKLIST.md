@@ -37,3 +37,7 @@
   Verify: `item_dev_block_ls.xml` и `item_dev_block.xml` содержат `iv_kind`. `ComplexAdapter` ставит `R.drawable.ic_kind_folder`, когда `isDirectory()`, иначе `R.drawable.ic_kind_file`.
 - [x] U2 — Над списком вкладки `/dev/` показан текущий путь навигации и кнопка «Назад». Кнопка и системная «Назад» на этой вкладке возвращают предыдущий каталог. На корневом пути кнопка неактивна.
   Verify: `fragment_blocks_list.xml` — `tv_current_path` и `btn_path_back`. Клик по каталогу меняет текст пути на его location. `BlockListFragment.navigateBack` снимает последний путь.
+- [x] U4 — Над списком `/dev/` есть переключатель «Скрыть loop, ram, zram». Включён по умолчанию. Прячет только имена `loop`+цифры, `ram`+цифры и `zram`+цифры. Каталоги, `sd*` и ссылки вроде `boot` остаются.
+  Verify: `fragment_blocks_list.xml` → `switch_hide_noise`. `RecyclerFragment.isNoise` не трогает каталог и имя `boot`. Имя `loop12` при включённом переключателе не попадает в список.
+- [x] U3 — В строке списка `/dev/` виден владелец узла из `ls -la` в виде `user:group`, перед правами и датой.
+  Verify: `Data.LaCommand.parseResult`. Строка `brw-rw----  1 system radio  259,  17 2026-12-08 11:36 sda33` даёт info `system:radio  brw-rw----  2026-12-08 11:36`. Это поле `LsObj.info`, его показывает `TextView` `info` в `item_dev_block_ls.xml`.

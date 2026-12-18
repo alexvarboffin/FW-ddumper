@@ -20,5 +20,6 @@
     <string name="send_over_network">Передать дамп выбранного раздела по сети?\nХост: %s\nПорт: %s</string>
     <string name="action_testers">Testers</string>
     <string name="action_nav_back">Назад</string>
+    <string name="action_hide_noise">Скрыть loop, ram, zram</string>
     <string name="action_contacs_us">Написать нам</string>
 </resources>

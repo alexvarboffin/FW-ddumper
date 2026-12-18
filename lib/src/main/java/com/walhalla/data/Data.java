@@ -334,9 +334,9 @@ public class Data {
             boolean success = false;
             // Pattern pattern = Pattern
             //         .compile("^(\\w*----|\\w*-\\w)(.*)\\s{1}(\\S*)\\s{1}(\\S*)$", Pattern.DOTALL);
-            // perms, date time, name, optional symlink target
+            // perms, owner, group, date time, name, optional symlink target
             Pattern pattern = Pattern.compile(
-                    "^([bcdlsp-][rwxstST-]{9}[+.]?)\\s+\\d+\\s+\\S+\\s+\\S+\\s+.*?\\s+"
+                    "^([bcdlsp-][rwxstST-]{9}[+.]?)\\s+\\d+\\s+(\\S+)\\s+(\\S+)\\s+.*?\\s+"
                             + "(\\d{4}-\\d{2}-\\d{2}\\s+\\d{2}:\\d{2})\\s+"
                             + "(\\S+)(?:\\s+->\\s+(\\S+))?\\s*$");
 
@@ -353,9 +353,11 @@ public class Data {
                     continue;
                 }
                 String perms = matcher.group(1);
-                String when = matcher.group(2);
-                String name = matcher.group(3);
-                String target = matcher.group(4);
+                String owner = matcher.group(2);
+                String group = matcher.group(3);
+                String when = matcher.group(4);
+                String name = matcher.group(5);
+                String target = matcher.group(6);
                 if (".".equals(name) || "..".equals(name)) {
                     continue;
                 }
@@ -368,7 +370,7 @@ public class Data {
                 } else {
                     location = listedDir + "/" + name;
                 }
-                String info = perms + " " + when;
+                String info = owner + ":" + group + "  " + perms + "  " + when;
                 objects.add(new LsObj(location, name, info, perms.charAt(0) == 'd'));
                 success = true;
             }

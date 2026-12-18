@@ -31,5 +31,6 @@
     <string name="hint_shell_output" tools:ignore="MissingTranslation"><![CDATA[$terminal>]]></string>
     <string name="action_testers">Testers</string>
     <string name="action_nav_back">Back</string>
+    <string name="action_hide_noise">Hide loop, ram, zram</string>
     <string name="action_contacs_us">Contact us</string>
 </resources>

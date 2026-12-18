@@ -35,6 +35,7 @@ import com.walhalla.fwdumper.ui.fragment.RecyclerFragment;
 
 import java.util.ArrayList;
 
+import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
 /**
@@ -51,6 +52,7 @@ public class BlockListFragment
     private DumperManager mDumperManager;
     private FragmentBlocksListBinding mBinding;
     private final ArrayList<String> navigation = new ArrayList<>();
+    private boolean hideNoise = true;
 
 
     @Override
@@ -112,6 +114,12 @@ public class BlockListFragment
 //                .add(R.id.fl_container, null, "@tag");
 
         mBinding.btnPathBack.setOnClickListener(v -> navigateBack());
+        mBinding.switchHideNoise.setChecked(hideNoise);
+        mBinding.switchHideNoise.setOnCheckedChangeListener((button, checked) -> {
+            hideNoise = checked;
+            applyHideNoise();
+        });
+        getChildFragmentManager().addOnBackStackChangedListener(this::applyHideNoise);
         bindPathBar();
 
         exec(0);
@@ -186,7 +194,7 @@ public class BlockListFragment
         bindPathBar();
         getChildFragmentManager().beginTransaction()
                 .addToBackStack(null)
-                .replace(mBinding.mainContainer.getId(), RecyclerFragment.newInstance(data), "@tag")
+                .replace(mBinding.mainContainer.getId(), RecyclerFragment.newInstance(data, hideNoise), "@tag")
                 .commit();
     }
 
@@ -198,6 +206,16 @@ public class BlockListFragment
         getChildFragmentManager().popBackStack();
         bindPathBar();
         return true;
+    }
+
+    private void applyHideNoise() {
+        if (mBinding == null) {
+            return;
+        }
+        Fragment current = getChildFragmentManager().findFragmentById(mBinding.mainContainer.getId());
+        if (current instanceof RecyclerFragment) {
+            ((RecyclerFragment) current).setHideNoise(hideNoise);
+        }
     }
 
     private void bindPathBar() {
