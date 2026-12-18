@@ -59,8 +59,8 @@ public class CodeAdapter extends RecyclerView.Adapter<CodeAdapter.PlanetViewHold
 
         public void bind(Code code, Callback mCallback) {
             //holder.image.setImageResource(R.drawable.planetimage);
-            text1.setText(code.getCode());
-            text2.setText(code.getDescription());
+            text1.setText(code.code);
+            text2.setText(code.description);
 
             itemView.setOnClickListener(v -> {
                 mCallback.onClick(code, getAdapterPosition());
