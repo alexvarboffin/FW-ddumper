@@ -9,9 +9,12 @@ android {
     namespace = "eu.chainfire.libsuperuser"
     compileSdk = 37
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     defaultConfig {
         minSdk = rootProject.extra["minSdkVersion"] as Int
-        targetSdk = rootProject.extra["targetSdkVersion"] as Int
     }
 
     sourceSets.getByName("main") {

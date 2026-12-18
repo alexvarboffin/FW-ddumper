@@ -1,38 +1,27 @@
 package com.walhalla.fwdumper;
 
-import android.util.SparseArray;
-
 import androidx.appcompat.app.AppCompatDelegate;
 
 import com.google.android.gms.ads.MobileAds;
 
-import nl.walhalla.domain.repository.AdvertRepository;
-import nl.walhalla.domain.repository.from_internet.AdvertAdmobRepository;
-import nl.walhalla.domain.repository.from_internet.AdvertConfig;
+import com.walhalla.domain.repository.AdvertRepository;
+import com.walhalla.domain.repository.from_internet.AdvertAdmobRepository;
+import com.walhalla.domain.repository.from_internet.AdvertConfig;
 
 public class Application extends eu.chainfire.libsuperuser.Application {
 
 
-    public static final AdvertConfig M_AC = new AdvertConfig() {
+    public static final AdvertConfig M_AC = createAdvertConfig();
 
-        @Override
-        public String application_id() {
-            return "ca-app-pub-5111357348858303~1254826132";
-        }
-
-        @Override
-        public SparseArray<String> banner_ad_unit_id() {
-            SparseArray<String> array = new SparseArray<>();
-            array.put(R.id.bottom_container, "ca-app-pub-5111357348858303/2564038379");//block-list-bottom-banner
-            array.put(R.id.bottom_container02, "ca-app-pub-5111357348858303/5329802512");//cp-bottom-banner
-            return array;
-        }
-
-        @Override
-        public String interstitial_ad_unit_id() {
-            return null;
-        }
-    };
+    private static AdvertConfig createAdvertConfig() {
+        AdvertConfig config = AdvertConfig.newBuilder()
+                .setAppId("ca-app-pub-5111357348858303~1254826132")
+                .setIntersitial(null)
+                .build();
+        config.getBanner_ad_unit_id().put(R.id.bottom_container, "ca-app-pub-5111357348858303/2564038379");
+        config.getBanner_ad_unit_id().put(R.id.bottom_container02, "ca-app-pub-5111357348858303/5329802512");
+        return config;
+    }
 
 
     public AdvertRepository getmAdvertRepository() {
@@ -48,7 +37,7 @@ public class Application extends eu.chainfire.libsuperuser.Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        MobileAds.initialize(this, getString(R.string.admob_app_id));
+        MobileAds.initialize(this, initializationStatus -> { });
         AppCompatDelegate.setCompatVectorFromResourcesEnabled(true);
         //io.fabric.sdk.android.Fabric.with(this, new Crashlytics());
     }

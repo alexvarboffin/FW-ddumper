@@ -41,30 +41,19 @@ public class OutputFragment extends Fragment
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-
-//            case R.id.exit:
-//                System.exit(1);
-//                break;
-
-            case R.id.action_clear:
-                clear();
-                break;
-
-            case R.id.action_share_terminal_data:
-                if (getContext() != null) {
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("text/plain");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name));
-                    String shareText = "-------------------------\n";
-                    shareText = shareText + mBinding.output.getText().toString();
-                    // if you have live app then you can share link like below
-                    shareText = shareText + "https://play.google.com/store/apps/details?id="
-                            + getContext().getPackageName();
-                    intent.putExtra(Intent.EXTRA_TEXT, shareText);
-                    startActivity(Intent.createChooser(intent, "Share via"));
-                }
-                break;
+        int id = item.getItemId();
+        if (id == R.id.action_clear) {
+            clear();
+        } else if (id == R.id.action_share_terminal_data && getContext() != null) {
+            Intent intent = new Intent(Intent.ACTION_SEND);
+            intent.setType("text/plain");
+            intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name));
+            String shareText = "-------------------------\n";
+            shareText = shareText + mBinding.output.getText().toString();
+            shareText = shareText + "https://play.google.com/store/apps/details?id="
+                    + getContext().getPackageName();
+            intent.putExtra(Intent.EXTRA_TEXT, shareText);
+            startActivity(Intent.createChooser(intent, "Share via"));
         }
         return true;
     }

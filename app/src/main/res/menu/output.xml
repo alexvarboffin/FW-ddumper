@@ -4,7 +4,7 @@
 
 
     <item
-        android:icon="@drawable/ic_expand_more"
+        android:icon="@drawable/ic_more_vert_black_24dp"
         android:orderInCategory="100"
         android:title="@null"
         app:showAsAction="always">

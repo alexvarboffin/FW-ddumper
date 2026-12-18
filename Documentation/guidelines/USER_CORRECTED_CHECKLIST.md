@@ -15,8 +15,8 @@
 
 ## B. Сборка
 
-- [x] B1 — Сборка идёт на Gradle 8.14.9 и AGP 8.13.0 под JDK 17. Java 25 для этого Gradle не подходит. Изм. 2026-12-18: было JDK 1.8 и Gradle 6.0.1 → стало JDK 17 и Gradle 8.14.9, потому что wrapper уже `gradle-8.14.9`, а AGP 3.4.1 на нём падает с `BuildCompletionListener`.
-  Verify: `gradle/wrapper/gradle-wrapper.properties` содержит `gradle-8.14.9`. Корневой `build.gradle.kts` → `com.android.application` version `8.13.0`. `JAVA_HOME` = JDK 17, `gradlew.bat -version` печатает Gradle 8.14.9.
+- [x] B1 — Android Gradle Plugin в этом проекте — 9.5.0, Kotlin Gradle Plugin — 2.2.10, сборка на JDK 17. Изм. 2026-12-18: было AGP 9.6.0-rc01 → стало 9.5.0, потому что Android Studio поддерживает AGP не новее 9.5.0.
+  Verify: корневой `build.gradle.kts` и `gradle/libs.versions.toml` → `agp` / `com.android.application` version `9.5.0`. `org.jetbrains.kotlin.android` version `2.2.10`.
 - [x] B5 — Плагин `com.google.gms.google-services` в `app` не применяется: файла `app/google-services.json` нет. Подпись flavor `full` берётся из `keystore.props.file` только если этот файл есть; иначе debug подписывается debug-ключом.
   Verify: в `app/build.gradle.kts` строка `id("com.google.gms.google-services")` закомментирована. `signingConfig` выставляется только при `hasReleaseKeystore`.
 - [x] B2 — Скрипты Gradle этого репозитория на Kotlin DSL: `settings.gradle.kts`, `build.gradle.kts`, `app/build.gradle.kts`, `lib/build.gradle.kts`, `libsuperuser/build.gradle.kts`. Файлов `*.gradle` в корне, `app`, `lib` и `libsuperuser` нет.

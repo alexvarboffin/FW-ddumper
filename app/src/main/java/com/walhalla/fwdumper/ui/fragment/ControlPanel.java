@@ -30,8 +30,8 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import nl.walhalla.domain.interactors.AdvertInteractor;
-import nl.walhalla.domain.interactors.impl.AdvertInteractorImpl;
+import com.walhalla.domain.interactors.AdvertInteractor;
+import com.walhalla.domain.interactors.impl.AdvertInteractorImpl;
 
 public class ControlPanel extends Fragment implements GalleryAdapter.Presenter {
 
@@ -125,9 +125,7 @@ public class ControlPanel extends Fragment implements GalleryAdapter.Presenter {
 
         Application application = (Application) getActivity().getApplication();
 //        Handler handler = new Handler();
-        AdvertInteractorImpl interactor = new AdvertInteractorImpl(
-                BackgroundExecutor.getInstance(),
-                MainThreadImpl.getInstance(), application.getmAdvertRepository());
+        AdvertInteractorImpl interactor = new AdvertInteractorImpl(application.getmAdvertRepository());
         interactor.selectView(mBinding.bottomContainer, new AdvertInteractor.Callback<View>() {
             @Override
             public void onMessageRetrieved(int id, View message) {

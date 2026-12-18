@@ -51,8 +51,11 @@ import java.util.List;
 
 import androidx.fragment.app.FragmentTransaction;
 import eu.chainfire.libsuperuser.Shell;
-import ru.walhalla.ui.Module_U;
-import ru.walhalla.ui.observer.RateAppModule;
+import com.walhalla.ui.DLog;
+import com.walhalla.ui.observer.RateAppModule;
+import com.walhalla.ui.plugins.DialogAbout;
+import com.walhalla.ui.plugins.Launcher;
+import com.walhalla.ui.plugins.Module_U;
 
 import static com.walhalla.common.Util.BB_PACKAGES;
 
@@ -88,13 +91,10 @@ public class MainActivity extends AppCompatActivity
 
         toolbar.setNavigationIcon(R.mipmap.ic_launcher);
         toolbar.setNavigationOnClickListener(v -> {
-            Module_U.aboutDialog(this);
+            DialogAbout.aboutDialog(this);
         });
         getSupportActionBar().setDisplayShowHomeEnabled(true);
-        getSupportActionBar().setSubtitle(ru.walhalla.ui.Util.getAppVersion(this));
-
-
-        Module_U.checkUpdate(this);
+        getSupportActionBar().setSubtitle(DLog.getAppVersion(this));
         mLocalStorage = LocalStorage.getInstance(this);
 
         FloatingActionButton fab = findViewById(R.id.fab);
@@ -223,60 +223,43 @@ public class MainActivity extends AppCompatActivity
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-
-            case R.id.menu_about:
-                Module_U.aboutDialog(this);
-                return true;
-
-            case R.id.action_privacy_policy:
-                Module_U.openBrowser(this, Config.url_privacy_policy);
-                return true;
-
-            case R.id.action_rate_app:
-                Module_U.rateUs(this);
-                return true;
-            case R.id.action_share_app:
-                Module_U.shareThisApp(this);
-                return true;
-            case R.id.action_discover_more_app:
-                Module_U.moreApp(this);
-                return true;
-
-
-            case R.id.action_testers:
-                FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
-                Fragment prev = getSupportFragmentManager().findFragmentByTag("dialog");
-                if (prev != null) {
-                    ft.remove(prev);
-                }
-                ft.addToBackStack(null);
-
-                // Create and show the dialog.
-                DialogFragment newFragment = new TestersDialogFragment();
-                newFragment.show(ft, "dialog");
-                return true;
-
-            case R.id.action_exit:
-                this.finish();
-                System.exit(0);
-                return true;
-
-            case R.id.action_feedback:
-                Module_U.feedback(this);
-                return true;
-
-
-//                extended
-            case R.id.action_clear:
-                return false;
-
-            case R.id.action_share_terminal_data:
-                return false;
-
-            default:
-                return super.onOptionsItemSelected(item);
+        int id = item.getItemId();
+        if (id == R.id.menu_about) {
+            DialogAbout.aboutDialog(this);
+            return true;
+        } else if (id == R.id.action_privacy_policy) {
+            Launcher.openBrowser(this, Config.url_privacy_policy);
+            return true;
+        } else if (id == R.id.action_rate_app) {
+            Launcher.rateUs(this);
+            return true;
+        } else if (id == R.id.action_share_app) {
+            Module_U.shareThisApp(this);
+            return true;
+        } else if (id == R.id.action_discover_more_app) {
+            Module_U.moreApp(this);
+            return true;
+        } else if (id == R.id.action_testers) {
+            FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
+            Fragment prev = getSupportFragmentManager().findFragmentByTag("dialog");
+            if (prev != null) {
+                ft.remove(prev);
+            }
+            ft.addToBackStack(null);
+            DialogFragment newFragment = new TestersDialogFragment();
+            newFragment.show(ft, "dialog");
+            return true;
+        } else if (id == R.id.action_exit) {
+            this.finish();
+            System.exit(0);
+            return true;
+        } else if (id == R.id.action_feedback) {
+            Module_U.feedback(this);
+            return true;
+        } else if (id == R.id.action_clear || id == R.id.action_share_terminal_data) {
+            return false;
         }
+        return super.onOptionsItemSelected(item);
 
         //action_how_to_use_app
         //action_support_developer

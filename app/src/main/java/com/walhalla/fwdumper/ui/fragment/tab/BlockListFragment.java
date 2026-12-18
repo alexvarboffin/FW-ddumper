@@ -6,8 +6,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
-import nl.walhalla.domain.interactors.AdvertInteractor;
-import nl.walhalla.domain.interactors.impl.AdvertInteractorImpl;
+import com.walhalla.domain.interactors.AdvertInteractor;
+import com.walhalla.domain.interactors.impl.AdvertInteractorImpl;
 
 
 import android.util.Log;
@@ -115,10 +115,7 @@ public class BlockListFragment
         Application application = (Application) getActivity().getApplication();
 
         //Handler handler = new Handler();
-        AdvertInteractorImpl interactor = new AdvertInteractorImpl(BackgroundExecutor.getInstance(
-        //        handler
-        ),
-                MainThreadImpl.getInstance(), application.getmAdvertRepository());
+        AdvertInteractorImpl interactor = new AdvertInteractorImpl(application.getmAdvertRepository());
         interactor.selectView(mBinding.bottomContainer02, new AdvertInteractor.Callback<View>() {
             @Override
             public void onMessageRetrieved(int id, View message) {

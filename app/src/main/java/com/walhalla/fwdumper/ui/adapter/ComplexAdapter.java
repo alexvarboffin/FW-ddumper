@@ -281,22 +281,14 @@ public class ComplexAdapter
 
             if (listener != null) {
 
-                switch (view.getId()) {
-                    case R.id.btn_create_dump_to_sd:
-                        listener.createDumpSdCardRequest(blockObj.getLocation(), blockObj.getName());
-                        break;
-
-                    case R.id.btn_create_dump_to_adb:
-                        listener.createDumpAdbRequest(blockObj.getLocation(), blockObj.getName());
-                        break;
-
-
-                    default:
-                        if (blockObj.isDirectory()) {
-                            childItemClickListener.executeTheCommand(
-                                    new Data.LaCommand(blockObj.getLocation()), true);
-                        }
-                        break;
+                int viewId = view.getId();
+                if (viewId == R.id.btn_create_dump_to_sd) {
+                    listener.createDumpSdCardRequest(blockObj.getLocation(), blockObj.getName());
+                } else if (viewId == R.id.btn_create_dump_to_adb) {
+                    listener.createDumpAdbRequest(blockObj.getLocation(), blockObj.getName());
+                } else if (blockObj.isDirectory()) {
+                    childItemClickListener.executeTheCommand(
+                            new Data.LaCommand(blockObj.getLocation()), true);
                 }
             }
         }
@@ -337,22 +329,14 @@ public class ComplexAdapter
             if (listener != null) {
 
                 MyObj blockObj = (MyObj) items.get(getAdapterPosition());
-                switch (view.getId()) {
-                    case R.id.btn_create_dump_to_sd:
-                        listener.createDumpSdCardRequest(blockObj.getLocation(), blockObj.getName());
-                        break;
-
-                    case R.id.btn_create_dump_to_adb:
-                        listener.createDumpAdbRequest(blockObj.getLocation(), blockObj.getName());
-                        break;
-
-
-                    default:
-                        if (blockObj.isDirectory()) {
-                            childItemClickListener.executeTheCommand(
-                                    new Data.LaCommand(blockObj.getLocation()), true);
-                        }
-                        break;
+                int viewId = view.getId();
+                if (viewId == R.id.btn_create_dump_to_sd) {
+                    listener.createDumpSdCardRequest(blockObj.getLocation(), blockObj.getName());
+                } else if (viewId == R.id.btn_create_dump_to_adb) {
+                    listener.createDumpAdbRequest(blockObj.getLocation(), blockObj.getName());
+                } else if (blockObj.isDirectory()) {
+                    childItemClickListener.executeTheCommand(
+                            new Data.LaCommand(blockObj.getLocation()), true);
                 }
             }
         }

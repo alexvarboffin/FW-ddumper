@@ -1,4 +1,18 @@
 [versions]
+agp = "9.5.0"
+kotlin = "2.2.10"
+android-compileSdk = "37"
+android-minSdk = "21"
+android-targetSdk = "37"
+android-buildTools = "37.0.0"
+appUpdate = "2.1.0"
+jsoup = "1.18.3"
+lifecycle = "2.9.1"
+lifecycleViewmodelKtx = "2.8.7"
+playServicesAds = "24.0.0"
+preferenceKtx = "1.2.1"
+review = "2.0.2"
+swiperefreshlayout = "1.1.0"
 appcompat = "1.7.1"
 constraintlayout = "2.1.4"
 coreKtx = "1.10.1"
@@ -17,3 +31,18 @@ firebase-ads = { group = "com.google.firebase", name = "firebase-ads", version.r
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 play-services-ads-base = { group = "com.google.android.gms", name = "play-services-ads-base", version.ref = "playServicesAdsBase" }
+androidx-lifecycle-process = { module = "androidx.lifecycle:lifecycle-process", version.ref = "lifecycle" }
+androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycleViewmodelKtx" }
+androidx-preference-ktx = { module = "androidx.preference:preference-ktx", version.ref = "preferenceKtx" }
+androidx-swiperefreshlayout = { module = "androidx.swiperefreshlayout:swiperefreshlayout", version.ref = "swiperefreshlayout" }
+app-update = { module = "com.google.android.play:app-update", version.ref = "appUpdate" }
+app-update-ktx = { module = "com.google.android.play:app-update-ktx", version.ref = "appUpdate" }
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
+play-services-ads = { group = "com.google.android.gms", name = "play-services-ads", version.ref = "playServicesAds" }
+review = { module = "com.google.android.play:review", version.ref = "review" }
+review-ktx = { module = "com.google.android.play:review-ktx", version.ref = "review" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

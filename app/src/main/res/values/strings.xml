@@ -30,4 +30,5 @@
     <string name="send_over_network">Would you like to transfer the dump of the selected section over the network? \nHost: %s \nPort: %s</string>
     <string name="hint_shell_output" tools:ignore="MissingTranslation"><![CDATA[$terminal>]]></string>
     <string name="action_testers">Testers</string>
+    <string name="action_contacs_us">Contact us</string>
 </resources>

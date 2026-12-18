@@ -3,7 +3,6 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     // id("io.fabric")
     // id("com.google.gms.google-services")
 }
@@ -86,9 +85,6 @@ android {
             }
         }
     }
-    kotlinOptions {
-        jvmTarget = "21"
-    }
 }
 
 dependencies {
@@ -105,7 +101,7 @@ dependencies {
     implementation(project(":ui"))
     implementation(project(":wads"))
     implementation(project(":threader"))
-    implementation("com.google.android.gms:play-services-ads:17.2.0") {
+    implementation("com.google.android.gms:play-services-ads:24.9.0") {
         exclude(group = "com.android.support")
     }
     implementation(libs.play.services.ads.base)

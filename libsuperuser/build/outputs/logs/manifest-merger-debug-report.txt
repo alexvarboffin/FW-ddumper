@@ -1,37 +1,21 @@
 -- Merging decision tree log ---
 manifest
-ADDED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml:1:1-7:12
-INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml:1:1-7:12
-INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml:1:1-7:12
-INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml:1:1-7:12
-INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml:1:1-7:12
-INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml:1:1-7:12
-INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml:1:1-7:12
+ADDED from G:\Android\FW-ddumper\libsuperuser\AndroidManifest.xml:1:1-7:12
+INJECTED from G:\Android\FW-ddumper\libsuperuser\AndroidManifest.xml:1:1-7:12
 	package
-		ADDED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml:2:5-40
-		INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
-		INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
+		ADDED from G:\Android\FW-ddumper\libsuperuser\AndroidManifest.xml:2:5-40
+		INJECTED from G:\Android\FW-ddumper\libsuperuser\AndroidManifest.xml
 	android:versionName
-		ADDED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml:4:5-30
-		INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
-		INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
+		ADDED from G:\Android\FW-ddumper\libsuperuser\AndroidManifest.xml:4:5-30
 	xmlns:android
-		ADDED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml:1:11-69
+		ADDED from G:\Android\FW-ddumper\libsuperuser\AndroidManifest.xml:1:11-69
 	android:versionCode
-		ADDED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml:3:5-28
-		INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
-		INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
+		ADDED from G:\Android\FW-ddumper\libsuperuser\AndroidManifest.xml:3:5-28
 uses-sdk
-INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml reason: use-sdk injection requested
-INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
-INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
-INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
-INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
+INJECTED from G:\Android\FW-ddumper\libsuperuser\AndroidManifest.xml reason: uses-sdk injection requested
+INJECTED from G:\Android\FW-ddumper\libsuperuser\AndroidManifest.xml
+INJECTED from G:\Android\FW-ddumper\libsuperuser\AndroidManifest.xml
 	android:targetSdkVersion
-		INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
-		ADDED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
-		INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
+		INJECTED from G:\Android\FW-ddumper\libsuperuser\AndroidManifest.xml
 	android:minSdkVersion
-		INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
-		ADDED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
-		INJECTED from D:\walhalla\FWDumper\libsuperuser\AndroidManifest.xml
+		INJECTED from G:\Android\FW-ddumper\libsuperuser\AndroidManifest.xml
