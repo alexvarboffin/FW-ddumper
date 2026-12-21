@@ -22,10 +22,14 @@ import android.view.ViewGroup;
 
 import com.walhalla.boilerplate.domain.executor.impl.BackgroundExecutor;
 import com.walhalla.boilerplate.threading.MainThreadImpl;
+import com.walhalla.data.Data;
 import com.walhalla.domen.ShellCommand;
 import eu.chainfire.libsuperuser.Shell;
 import com.walhalla.domen.item.Obj;
+import android.widget.Toast;
+
 import com.walhalla.fwdumper.Application;
+import com.walhalla.fwdumper.ByNamePath;
 import com.walhalla.fwdumper.DumperManager;
 import com.walhalla.fwdumper.MainActivity;
 import com.walhalla.fwdumper.R;
@@ -95,9 +99,29 @@ public class BlockListFragment
 
     private void exec(int id) {
         ShellCommand fwCommand = mDumperManager.getCommands().get(id);
+        if (id == 1) {
+            openByName();
+            return;
+        }
         if (getActivity() != null) {
             ((MainActivity) getActivity()).executeTheCommand(fwCommand, false);
         }
+    }
+
+    private void openByName() {
+        new Thread(() -> {
+            String path = ByNamePath.resolve();
+            if (!isAdded() || getActivity() == null) {
+                return;
+            }
+            getActivity().runOnUiThread(() -> {
+                if (path == null) {
+                    Toast.makeText(getContext(), R.string.by_name_missing, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                ((MainActivity) getActivity()).executeTheCommand(new Data.LaCommand(path), false);
+            });
+        }).start();
     }
 
     @Override
@@ -116,6 +140,7 @@ public class BlockListFragment
 //                .add(R.id.fl_container, null, "@tag");
 
         mBinding.btnPathBack.setOnClickListener(v -> navigateBack());
+        mBinding.btnByName.setOnClickListener(v -> openByName());
         mBinding.switchHideNoise.setChecked(hideNoise);
         mBinding.switchHideNoise.setOnCheckedChangeListener((button, checked) -> {
             hideNoise = checked;
@@ -189,16 +214,19 @@ public class BlockListFragment
             return;
         }
         if (!push) {
-            getChildFragmentManager().popBackStackImmediate(
-                    null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+            if (!getChildFragmentManager().isStateSaved()) {
+                getChildFragmentManager().popBackStackImmediate(
+                        null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+            }
             navigation.clear();
         }
+        data = deniedListing(data);
         navigation.add(pathLabel(command));
         bindPathBar();
         getChildFragmentManager().beginTransaction()
                 .addToBackStack(null)
                 .replace(mBinding.mainContainer.getId(), RecyclerFragment.newInstance(data, hideNoise), "@tag")
-                .commit();
+                .commitAllowingStateLoss();
     }
 
     public boolean navigateBack() {
@@ -209,6 +237,30 @@ public class BlockListFragment
         getChildFragmentManager().popBackStack();
         bindPathBar();
         return true;
+    }
+
+    private ArrayList<Obj> deniedListing(ArrayList<Obj> data) {
+        if (mBinding == null) {
+            return data;
+        }
+        boolean denied = false;
+        if (data != null) {
+            for (Obj obj : data) {
+                String text = obj == null ? "" : String.valueOf(obj);
+                if (text.contains("Permission denied") || text.contains("Permission denial")) {
+                    denied = true;
+                    break;
+                }
+            }
+        }
+        mBinding.tvListStatus.setVisibility(denied ? View.VISIBLE : View.GONE);
+        if (denied) {
+            mBinding.tvListStatus.setText(R.string.block_list_denied);
+            ArrayList<Obj> message = new ArrayList<>();
+            message.add(new Obj(getString(R.string.block_list_denied)));
+            return message;
+        }
+        return data;
     }
 
     private void applyHideNoise() {

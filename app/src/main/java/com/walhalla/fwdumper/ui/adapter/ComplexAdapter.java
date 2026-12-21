@@ -1,6 +1,9 @@
 package com.walhalla.fwdumper.ui.adapter;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -18,6 +21,7 @@ import com.walhalla.domen.ShellCommand;
 import com.walhalla.domen.item.LsObj;
 import com.walhalla.domen.item.MyObj;
 import com.walhalla.domen.item.Obj;
+import com.walhalla.fwdumper.PartitionHints;
 import com.walhalla.fwdumper.PartitionSizes;
 import com.walhalla.fwdumper.R;
 
@@ -194,6 +198,7 @@ public class ComplexAdapter
                 holder.kind.setImageResource(R.drawable.ic_kind_file);
             }
             holder.location.setText(operation.getLocation());
+            bindHint(holder.hint, operation.getName());
             holder.info.setText(operation.getInfo());
             holder.id.setText("" + (position + 1));
         }
@@ -217,7 +222,39 @@ public class ComplexAdapter
                 holder.kind.setImageResource(R.drawable.ic_kind_file);
             }
             holder.location.setText(operation.getLocation());
+            bindHint(holder.hint, operation.getName());
         }
+    }
+
+    private static void bindHint(TextView hint, String name) {
+        if (hint == null) {
+            return;
+        }
+        String text = PartitionHints.of(hint.getContext(), name);
+        if (text == null) {
+            hint.setVisibility(View.GONE);
+            return;
+        }
+        hint.setVisibility(View.VISIBLE);
+        hint.setText(text);
+    }
+
+    private static boolean copyPath(View view, Obj item) {
+        if (!(item instanceof MyObj)) {
+            return false;
+        }
+        String path = ((MyObj) item).getLocation();
+        if (path == null || path.isEmpty()) {
+            return false;
+        }
+        ClipboardManager clipboard = (ClipboardManager) view.getContext()
+                .getSystemService(Context.CLIPBOARD_SERVICE);
+        if (clipboard == null) {
+            return false;
+        }
+        clipboard.setPrimaryClip(ClipData.newPlainText("partition", path));
+        Toast.makeText(view.getContext(), R.string.path_copied, Toast.LENGTH_SHORT).show();
+        return true;
     }
 
     private static void bindSize(TextView size, MyObj operation) {
@@ -277,15 +314,21 @@ public class ComplexAdapter
         private ImageView kind;
         private TextView name;
         private TextView size;
+        private TextView hint;
         private TextView location;
 
 
         private ViewHolderDevBlock(View view, ChildItemClickListener listener) {
             super(view);
             view.setOnClickListener(this);
+            view.setOnLongClickListener(v -> {
+                int position = getAdapterPosition();
+                return position >= 0 && copyPath(v, items.get(position));
+            });
             this.listener = listener;
             name = view.findViewById(R.id.tv_block_name);
             size = view.findViewById(R.id.tv_size);
+            hint = view.findViewById(R.id.tv_hint);
             location = view.findViewById(R.id.tv_block_location);
             dot = view.findViewById(R.id.dot);
             kind = view.findViewById(R.id.iv_kind);
@@ -325,6 +368,7 @@ public class ComplexAdapter
         private ImageView kind;
         private TextView name;
         private TextView size;
+        private TextView hint;
         private TextView location;
         private TextView info;
         private TextView id;
@@ -332,9 +376,14 @@ public class ComplexAdapter
         private ViewHolderLsBlock(View view, ChildItemClickListener listener) {
             super(view);
             view.setOnClickListener(this);
+            view.setOnLongClickListener(v -> {
+                int position = getAdapterPosition();
+                return position >= 0 && copyPath(v, items.get(position));
+            });
             this.listener = listener;
             name = view.findViewById(R.id.tv_block_name);
             size = view.findViewById(R.id.tv_size);
+            hint = view.findViewById(R.id.tv_hint);
             location = view.findViewById(R.id.tv_block_location);
             dot = view.findViewById(R.id.dot);
             kind = view.findViewById(R.id.iv_kind);

@@ -43,7 +43,25 @@
   Verify: `PartitionSizes.format(102400)` → `100 MB`. В `item_dev_block_ls.xml` `tv_size` лежит в `kind_column` под `iv_kind`. Каталог `by-name` метку не показывает.
 - [x] U6 — Над списком вкладки `/dev/` три строки свойств устройства, без root, через `getprop`: модель и `ro.product.device`; `slot` из `ro.boot.slot_suffix`, `verified` из `ro.boot.verifiedbootstate`, состояние из `ro.boot.vbmeta.device_state`; отпечаток `ro.build.fingerprint` одной строкой. `verified green` зелёный, `yellow`/`orange` оранжевый, `red` красный.
   Verify: `fragment_blocks_list.xml` — `tv_device_title`, `tv_device_boot`, `tv_device_fingerprint`. На SM-S731B первая строка `SM-S731B · r13s`, вторая содержит `slot _a` и `verified green`.
-- [x] U7 — Вкладка «Сборка» показывает свойства прошивки без root, командой `getprop`. Пустое значение видно как «—». Есть отпечатки `ro.build.fingerprint`, `ro.system.build.fingerprint`, `ro.vendor.build.fingerprint`, слот, verified boot и `ro.serialno` / `ro.boot.serialno` / `ril.serialnumber`. Текст можно выделить.
-  Verify: третья вкладка, заголовок `action_firmware`. `FirmwareReport` содержит эти ключи. На SM-S731B `ro.build.fingerprint` начинается с `samsung/r13sxxx/r13s`.
+- [x] U7 — Вкладка «Сборка» показывает свойства прошивки без root, командой `getprop`. Пустое значение видно как «—». Есть отпечатки `ro.build.fingerprint`, `ro.system.build.fingerprint`, `ro.vendor.build.fingerprint`, слот, verified boot и `ro.serialno` / `ro.boot.serialno` / `ril.serialnumber`. Значение можно выделить. Изм. 2026-12-21: было сплошным текстом → стало карточками и отдельными строками ключ/значение.
+  Verify: третья вкладка, заголовок `action_firmware`. `FirmwareReport.SECTIONS` содержит эти ключи. `fragment_firmware.xml` больше не показывает один `firmware_text`.
+- [x] U8 — На вкладке «Сборка» версия Android и SDK стоят в карточке: крупно `Android <release>`, ниже `SDK <sdk>` и патч безопасности. На 25099RP13G это Android 16 и SDK 36.
+  Verify: `fragment_firmware.xml` — `firmware_android`, `firmware_sdk`, `firmware_patch`. `FirmwareFragment.bind` берёт `ro.build.version.release` и `ro.build.version.sdk`.
+- [x] U9 — На вкладке «Сборка» есть строка сверки отпечатков `ro.build`, `ro.system`, `ro.vendor`, `ro.odm` и `ro.bootimage`. Совпавшие непустые значения дают «Отпечатки совпадают». Разные значения дают «Отпечатки расходятся» и имена ключей.
+  Verify: `FirmwareReport.fingerprintStatus`. На 25099RP13G `ro.build.fingerprint` и `ro.vendor.build.fingerprint` различаются, строка должна быть красной и перечислять расхождение.
+- [x] U10 — На вкладке «Сборка» есть поиск по полному `getprop` и карточка командной строки ядра. Если `/proc/cmdline` приложению недоступен, в карточке «—».
+  Verify: `firmware_search` и `firmware_cmdline`. `FirmwareReport.loadSnapshot` вызывает `getprop` и читает `/proc/cmdline`.
+- [x] U11 — Кнопка «Экспорт отчёта» на вкладке «Сборка» сохраняет `firmware-report.txt` в каталог дампов и открывает отправку текста. Ниже список уже снятых образов с размером и датой.
+  Verify: `FirmwareFragment.exportReport`, `DumpCatalog.describe`, `firmware_dump_list`.
+- [x] U12 — На вкладке `/dev/` кнопка `by-name` открывает первый читаемый каталог из `/dev/block/by-name` и `/dev/block/bootdevice/by-name`. Пункт меню с `bootdevice/by-name` делает то же. Если каталог недоступен, показывается «Каталог by-name недоступен».
+  Verify: `btn_by_name`, `ByNamePath.resolve`, `BlockListFragment.openByName`. На SM-S731B `adb shell ls /dev/block/by-name` содержит `boot_a`.
+- [x] U13 — У известных имён разделов под именем есть короткая подпись, например `boot_a` — «ядро и ramdisk». Долгое нажатие на строку копирует путь узла.
+  Verify: `PartitionHints.of`, `tv_hint`, `ComplexAdapter.copyPath`.
+- [x] U14 — Если `ls` каталога разделов отвечает `Permission denied`, над списком красная строка «Нет доступа к этому каталогу».
+  Verify: `BlockListFragment.deniedListing`, `tv_list_status`.
+- [x] U15 — Перед дампом на карту приложение показывает свободное место. Если известный размер раздела больше свободного места, дамп начинается только после подтверждения. После успешного файла в окне результата есть SHA-256.
+  Verify: `MainActivity.dumpSpaceNote`, `MainActivity.hashDump`, `DumpCatalog.sha256`.
+- [x] U16 — Ответ `ls` разделов, пришедший когда экран уже сохранил состояние, не роняет приложение.
+  Verify: `BlockListFragment.showListing` вызывает `popBackStackImmediate` только если `!isStateSaved()`, и `commitAllowingStateLoss`.
 - [x] U3 — В строке списка `/dev/` виден владелец узла из `ls -la` в виде `user:group`, перед правами и датой.
   Verify: `Data.LaCommand.parseResult`. Строка `brw-rw----  1 system radio  259,  17 2026-12-08 11:36 sda33` даёт info `system:radio  brw-rw----  2026-12-08 11:36`. Это поле `LsObj.info`, его показывает `TextView` `info` в `item_dev_block_ls.xml`.

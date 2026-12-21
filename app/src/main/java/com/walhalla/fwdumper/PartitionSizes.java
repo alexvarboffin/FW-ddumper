@@ -39,6 +39,14 @@ public final class PartitionSizes {
         }
     }
 
+    public static long bytes(String name, String location) {
+        Long kib = lookup(name, location);
+        if (kib == null || kib <= 0) {
+            return -1;
+        }
+        return kib * 1024L;
+    }
+
     public static String label(String name, String location) {
         Long kib = lookup(name, location);
         if (kib == null || kib <= 0) {

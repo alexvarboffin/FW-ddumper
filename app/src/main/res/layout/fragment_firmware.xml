@@ -1,16 +1,184 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F4F6F7"
     android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/firmware_text"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="12dp"
-        android:textColor="#222222"
-        android:textIsSelectable="true"
-        android:textSize="12sp"
-        android:typeface="monospace" />
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/firmware_loading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:text="@string/firmware_loading"
+            android:textColor="#004D60" />
+
+        <LinearLayout
+            android:id="@+id/firmware_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_firmware_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/firmware_card_android"
+                    android:textColor="#767676"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/firmware_android"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="#004D60"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    tools:text="Android 16" />
+
+                <TextView
+                    android:id="@+id/firmware_sdk"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="#222222"
+                    android:textSize="16sp"
+                    tools:text="SDK 36" />
+
+                <TextView
+                    android:id="@+id/firmware_patch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="#555555"
+                    android:textSize="13sp"
+                    tools:text="security patch 2026-06-05" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_firmware_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/firmware_device"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#004D60"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    tools:text="25099RP13G · flute" />
+
+                <TextView
+                    android:id="@+id/firmware_boot"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textSize="13sp"
+                    tools:text="slot _b · verified green · locked" />
+
+                <TextView
+                    android:id="@+id/firmware_fingerprints"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textSize="13sp"
+                    tools:text="Отпечатки совпадают" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_firmware_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/firmware_card_cmdline"
+                    android:textColor="#767676"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/firmware_cmdline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="#222222"
+                    android:textIsSelectable="true"
+                    android:textSize="12sp"
+                    tools:text="console=ttyMSM0" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/firmware_export"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/firmware_export" />
+
+            <EditText
+                android:id="@+id/firmware_search"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:hint="@string/firmware_search"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1" />
+
+            <LinearLayout
+                android:id="@+id/firmware_rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_firmware_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/firmware_dumps"
+                    android:textColor="#004D60"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/firmware_dump_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="#222222"
+                    android:textIsSelectable="true"
+                    android:textSize="12sp"
+                    tools:text="boot.img" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
 </ScrollView>

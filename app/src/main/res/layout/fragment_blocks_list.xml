@@ -83,7 +83,29 @@
                     android:textColor="#004D60"
                     android:textStyle="bold"
                     tools:text="/dev/block" />
+
+                <Button
+                    android:id="@+id/btn_by_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="0dp"
+                    android:text="@string/action_by_name"
+                    android:textSize="12sp" />
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_list_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="12dp"
+                android:paddingLeft="12dp"
+                android:paddingEnd="12dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="6dp"
+                android:textColor="#B71C1C"
+                android:visibility="gone"
+                tools:text="Нет доступа к этому каталогу"
+                tools:visibility="visible" />
 
             <Switch
                 android:id="@+id/switch_hide_noise"

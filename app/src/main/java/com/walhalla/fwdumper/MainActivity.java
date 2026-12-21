@@ -10,6 +10,7 @@ import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
+import android.os.StatFs;
 
 import androidx.annotation.NonNull;
 
@@ -368,12 +369,14 @@ public class MainActivity extends AppCompatActivity
 
 
         String fileName = FileUtil.fixName(new MyObj(location, fileNameRaw, false));
+        String space = dumpSpaceNote(location, fileNameRaw);
 
         if (!b_1) {
 
             AlertDialog dialog = new AlertDialog.Builder(this)
                     .setTitle(R.string.title_attention)
-                    .setMessage(String.format(getString(R.string.create_dump_on_sd), location, fileName))
+                    .setMessage(String.format(getString(R.string.create_dump_on_sd), location, fileName)
+                            + "\n" + space)
 
                     .setCancelable(true)
                     .setPositiveButton(android.R.string.ok, (dialog1, which) -> {
@@ -390,7 +393,34 @@ public class MainActivity extends AppCompatActivity
             return;
         }
 
+        if (space.contains(getString(R.string.dump_need_space))) {
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.title_attention)
+                    .setMessage(space)
+                    .setCancelable(true)
+                    .setPositiveButton(android.R.string.ok, (dialog1, which) -> createDumpSdCard(location, fileName))
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+            return;
+        }
+        Toast.makeText(this, space, Toast.LENGTH_SHORT).show();
         createDumpSdCard(location, fileName);
+    }
+
+    private String dumpSpaceNote(String location, String name) {
+        String out = FileUtil.extOutRoot(this);
+        FileUtil.makeDir(out);
+        long free = -1;
+        try {
+            free = new StatFs(out).getAvailableBytes();
+        } catch (RuntimeException ignored) {
+        }
+        String note = free < 0 ? "" : getString(R.string.dump_free_space, DumpCatalog.sizeLabel(free));
+        long need = PartitionSizes.bytes(name, location);
+        if (need > 0 && free >= 0 && free < need) {
+            note = note + "\n" + getString(R.string.dump_need_space);
+        }
+        return note;
     }
 
 
@@ -440,7 +470,12 @@ public class MainActivity extends AppCompatActivity
 
 
                 boolean mResult = true;
-                Util.resultPopUp(MainActivity.this, sb.toString(), mResult);
+                File dumped = new File(out, fileName);
+                if (dumped.isFile() && dumped.length() > 0) {
+                    hashDump(dumped, sb.toString());
+                } else {
+                    Util.resultPopUp(MainActivity.this, sb.toString(), mResult);
+                }
             }
 
             @Override
@@ -450,6 +485,27 @@ public class MainActivity extends AppCompatActivity
         }).execute(commands);
     }
 
+
+    private void hashDump(File dumped, String dumpLog) {
+        ProgressDialog hashing = new ProgressDialog(this);
+        hashing.setMessage(getString(R.string.dump_hashing));
+        hashing.setCancelable(false);
+        hashing.show();
+        new Thread(() -> {
+            String hash;
+            try {
+                hash = DumpCatalog.sha256(dumped);
+            } catch (Exception e) {
+                hash = e.getMessage();
+            }
+            String line = getString(R.string.dump_hash, hash);
+            runOnUiThread(() -> {
+                hashing.dismiss();
+                consoleLog(line);
+                Util.resultPopUp(MainActivity.this, dumpLog + "\n" + line, true);
+            });
+        }).start();
+    }
 
     /**
      * Extrat dump nc

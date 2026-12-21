@@ -23,7 +23,7 @@
         <View
             android:id="@+id/dot"
             android:layout_width="8dp"
-            android:layout_height="55dp"
+            android:layout_height="match_parent"
             android:layout_centerVertical="true"
             android:background="@color/colorPrimary"
             android:includeFontPadding="false"
@@ -101,6 +101,16 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 tools:text="sda12" />
+
+            <TextView
+                android:id="@+id/tv_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#004D60"
+                android:textSize="12sp"
+                android:visibility="gone"
+                tools:text="ядро и ramdisk"
+                tools:visibility="visible" />
         </LinearLayout>
 
         <LinearLayout
