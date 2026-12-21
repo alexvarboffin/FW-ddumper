@@ -25,9 +25,16 @@ public class RecyclerFragment extends Fragment {
 
     private static final String KEY_DATA_LIST = "key:arr:list:ccc";
     private static final String KEY_HIDE_NOISE = "key:hide:noise";
+    private static final String KEY_SLOT_ONLY = "key:slot:only";
+    private static final String KEY_SLOT = "key:slot";
+    private static final String KEY_QUERY = "key:query";
     private static final Pattern NOISE_NAME = Pattern.compile("^(?:loop|ram|zram)\\d+$");
+    private static final Pattern SLOT_NAME = Pattern.compile(".*_[ab]$");
     private ArrayList<Obj> mArrayList;
     private boolean mHideNoise = true;
+    private boolean mSlotOnly;
+    private String mSlot = "";
+    private String mQuery = "";
 
     private ComplexAdapter mAdapter;
     private RecyclerView mRecyclerView;
@@ -46,6 +53,9 @@ public class RecyclerFragment extends Fragment {
 
         if (getArguments() != null) {
             mHideNoise = getArguments().getBoolean(KEY_HIDE_NOISE, true);
+            mSlotOnly = getArguments().getBoolean(KEY_SLOT_ONLY, false);
+            mSlot = getArguments().getString(KEY_SLOT, "");
+            mQuery = getArguments().getString(KEY_QUERY, "");
             mArrayList = (ArrayList<Obj>) getArguments().getSerializable(KEY_DATA_LIST);
             showData(mArrayList);
         }
@@ -85,10 +95,18 @@ public class RecyclerFragment extends Fragment {
     }
 
     public static RecyclerFragment newInstance(ArrayList<Obj> data, boolean hideNoise) {
+        return newInstance(data, hideNoise, false, "", "");
+    }
+
+    public static RecyclerFragment newInstance(ArrayList<Obj> data, boolean hideNoise,
+                                               boolean slotOnly, String slot, String query) {
         RecyclerFragment fragment = new RecyclerFragment();
         Bundle args = new Bundle();
         args.putSerializable(KEY_DATA_LIST, data);
         args.putBoolean(KEY_HIDE_NOISE, hideNoise);
+        args.putBoolean(KEY_SLOT_ONLY, slotOnly);
+        args.putString(KEY_SLOT, slot == null ? "" : slot);
+        args.putString(KEY_QUERY, query == null ? "" : query);
         fragment.setArguments(args);
         return fragment;
     }
@@ -119,25 +137,59 @@ public class RecyclerFragment extends Fragment {
 
     public void setHideNoise(boolean hideNoise) {
         mHideNoise = hideNoise;
-        if (getArguments() != null) {
-            getArguments().putBoolean(KEY_HIDE_NOISE, hideNoise);
-        }
+        refreshVisible();
+    }
+
+    public void setSlotFilter(boolean slotOnly, String slot) {
+        mSlotOnly = slotOnly;
+        mSlot = slot == null ? "" : slot;
+        refreshVisible();
+    }
+
+    public void setQuery(String query) {
+        mQuery = query == null ? "" : query;
+        refreshVisible();
+    }
+
+    private void refreshVisible() {
         if (mAdapter != null && mArrayList != null) {
             mAdapter.swap(visibleItems());
         }
     }
 
     private List<Obj> visibleItems() {
-        if (!mHideNoise || mArrayList == null) {
+        if (mArrayList == null) {
             return mArrayList;
         }
         ArrayList<Obj> visible = new ArrayList<>();
+        String query = mQuery.trim().toLowerCase();
         for (Obj obj : mArrayList) {
-            if (!isNoise(obj)) {
-                visible.add(obj);
+            if (mHideNoise && isNoise(obj)) {
+                continue;
             }
+            if (mSlotOnly && otherSlot(obj)) {
+                continue;
+            }
+            if (!query.isEmpty()) {
+                String name = obj.getName() == null ? "" : obj.getName().toLowerCase();
+                if (!name.contains(query)) {
+                    continue;
+                }
+            }
+            visible.add(obj);
         }
         return visible;
+    }
+
+    private boolean otherSlot(Obj obj) {
+        if (mSlot == null || mSlot.isEmpty() || obj instanceof MyObj && ((MyObj) obj).isDirectory()) {
+            return false;
+        }
+        String name = obj.getName();
+        if (name == null || !SLOT_NAME.matcher(name).matches()) {
+            return false;
+        }
+        return !name.endsWith(mSlot);
     }
 
     private static boolean isNoise(Obj obj) {

@@ -59,6 +59,9 @@ public class BlockListFragment
     private FragmentBlocksListBinding mBinding;
     private final ArrayList<String> navigation = new ArrayList<>();
     private boolean hideNoise = true;
+    private boolean currentSlotOnly;
+    private String slotSuffix = "";
+    private String nameQuery = "";
 
 
     @Override
@@ -146,6 +149,25 @@ public class BlockListFragment
             hideNoise = checked;
             applyHideNoise();
         });
+        mBinding.switchCurrentSlot.setOnCheckedChangeListener((button, checked) -> {
+            currentSlotOnly = checked;
+            applyHideNoise();
+        });
+        mBinding.blockSearch.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                nameQuery = s == null ? "" : s.toString();
+                applyHideNoise();
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {
+            }
+        });
         getChildFragmentManager().addOnBackStackChangedListener(this::applyHideNoise);
         bindPathBar();
         loadDeviceProps();
@@ -225,7 +247,8 @@ public class BlockListFragment
         bindPathBar();
         getChildFragmentManager().beginTransaction()
                 .addToBackStack(null)
-                .replace(mBinding.mainContainer.getId(), RecyclerFragment.newInstance(data, hideNoise), "@tag")
+                .replace(mBinding.mainContainer.getId(),
+                        RecyclerFragment.newInstance(data, hideNoise, currentSlotOnly, slotSuffix, nameQuery), "@tag")
                 .commitAllowingStateLoss();
     }
 
@@ -269,7 +292,10 @@ public class BlockListFragment
         }
         Fragment current = getChildFragmentManager().findFragmentById(mBinding.mainContainer.getId());
         if (current instanceof RecyclerFragment) {
-            ((RecyclerFragment) current).setHideNoise(hideNoise);
+            RecyclerFragment list = (RecyclerFragment) current;
+            list.setHideNoise(hideNoise);
+            list.setSlotFilter(currentSlotOnly, slotSuffix);
+            list.setQuery(nameQuery);
         }
     }
 
@@ -295,6 +321,7 @@ public class BlockListFragment
             }
             String title = textOrDash(lines.get(0)) + " · " + textOrDash(lines.get(1));
             String slot = textOrDash(lines.get(3));
+            slotSuffix = "—".equals(slot) ? "" : slot;
             String verified = textOrDash(lines.get(4));
             String lock = textOrDash(lines.get(5));
             String boot = "slot " + slot + " · verified " + verified + " · " + lock;
@@ -311,6 +338,7 @@ public class BlockListFragment
                 mBinding.tvDeviceBoot.setText(boot);
                 mBinding.tvDeviceBoot.setTextColor(bootColor);
                 mBinding.tvDeviceFingerprint.setText(fingerprint);
+                applyHideNoise();
             });
         }).start();
     }

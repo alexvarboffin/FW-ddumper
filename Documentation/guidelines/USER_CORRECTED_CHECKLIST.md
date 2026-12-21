@@ -63,5 +63,17 @@
   Verify: `MainActivity.dumpSpaceNote`, `MainActivity.hashDump`, `DumpCatalog.sha256`.
 - [x] U16 — Ответ `ls` разделов, пришедший когда экран уже сохранил состояние, не роняет приложение.
   Verify: `BlockListFragment.showListing` вызывает `popBackStackImmediate` только если `!isStateSaved()`, и `commitAllowingStateLoss`.
+- [x] U17 — На вкладке «Сборка» карточка «Перед прошивкой» показывает слот, verified boot, `flash.locked`, A/B, dynamic partitions, AVB, digest vbmeta, шифрование, платформу, first API, VNDK, Treble и свободное место каталога дампов. Если `getenforce` приложению недоступен, SELinux подписан как «нет доступа».
+  Verify: `firmware_preflash`. На SM-S731B карточка содержит `slot _a`, `flash.locked 1`, `platform erd9945`, digest vbmeta.
+- [x] U18 — На вкладке «Сборка» карточка «Версии разделов» показывает Android и патч для system, vendor, product, odm, system_ext и bootimage. Если версия раздела отличается от system, строка красная и перечисляет раздел.
+  Verify: `firmware_versions`, `FirmwareReport.partitionSummary`, `FirmwareReport.releaseMismatch`. На SM-S731B видно `vendor Android 14` и «Другая версия Android: vendor 14».
+- [x] U19 — На вкладке «Сборка» карточка «Смонтированные разделы» читает `/proc/mounts` и показывает точку, ФС, ro/rw и устройство. `apex`, `tmpfs` и overlay в список не входят.
+  Verify: `firmware_mounts`, `FirmwareReport.mountLine`. На SM-S731B есть `/vendor erofs ro` и `/data f2fs rw`.
+- [x] U20 — На вкладке `/dev/` есть поиск по имени раздела и переключатель «Только текущий слот». При включённом переключателе имена другого слота скрыты, имена без `_a`/`_b` остаются.
+  Verify: `block_search`, `switch_current_slot`, `RecyclerFragment.visibleItems`. На SM-S731B поиск `boot_b` показывает `boot_b.img`.
+- [ ] U21 — На вкладке «Сборка» можно вставить SHA-256 и сверить его со снятыми образами. Совпавшее имя файла показывается, иначе «Ни один снятый образ не совпал».
+  Verify: `firmware_hash`, `firmware_hash_check`, `DumpCatalog.matchHash`.
+- [x] U22 — Кнопка «Обновить» на вкладке «Сборка» заново читает свойства, монтирование и список образов. Экспорт отчёта включает версии разделов, SELinux и монтирование.
+  Verify: `firmware_refresh`, `FirmwareReport.format`.
 - [x] U3 — В строке списка `/dev/` виден владелец узла из `ls -la` в виде `user:group`, перед правами и датой.
   Verify: `Data.LaCommand.parseResult`. Строка `brw-rw----  1 system radio  259,  17 2026-12-08 11:36 sda33` даёт info `system:radio  brw-rw----  2026-12-08 11:36`. Это поле `LsObj.info`, его показывает `TextView` `info` в `item_dev_block_ls.xml`.

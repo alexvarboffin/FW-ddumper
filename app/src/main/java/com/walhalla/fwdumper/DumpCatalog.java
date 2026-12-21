@@ -50,6 +50,28 @@ public final class DumpCatalog {
         return text.toString();
     }
 
+    public static String matchHash(Context context, String expected) throws IOException, NoSuchAlgorithmException {
+        String want = expected == null ? "" : expected.trim().toLowerCase(Locale.US).replace(" ", "");
+        File dir = new File(FileUtil.extOutRoot(context));
+        File[] files = dir.listFiles();
+        if (want.isEmpty() || files == null) {
+            return "";
+        }
+        StringBuilder matched = new StringBuilder();
+        for (File file : files) {
+            if (!file.isFile() || file.getName().endsWith(".txt")) {
+                continue;
+            }
+            if (want.equals(sha256(file))) {
+                if (matched.length() > 0) {
+                    matched.append(", ");
+                }
+                matched.append(file.getName());
+            }
+        }
+        return matched.toString();
+    }
+
     public static String sha256(File file) throws IOException, NoSuchAlgorithmException {
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
         byte[] buffer = new byte[64 * 1024];
@@ -67,7 +89,7 @@ public final class DumpCatalog {
         return hex.toString();
     }
 
-    static String sizeLabel(long bytes) {
+    public static String sizeLabel(long bytes) {
         double gib = 1024d * 1024d * 1024d;
         double mib = 1024d * 1024d;
         if (bytes >= gib) {

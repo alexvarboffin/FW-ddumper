@@ -115,6 +115,84 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:text="@string/firmware_before_flash"
+                    android:textColor="#004D60"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/firmware_preflash"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="#222222"
+                    android:textIsSelectable="true"
+                    android:textSize="13sp"
+                    tools:text="slot _b" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_firmware_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/firmware_part_versions"
+                    android:textColor="#004D60"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/firmware_versions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="#222222"
+                    android:textIsSelectable="true"
+                    android:textSize="13sp"
+                    tools:text="vendor Android 14" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_firmware_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/firmware_mounts"
+                    android:textColor="#004D60"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/firmware_mounts"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="#222222"
+                    android:textIsSelectable="true"
+                    android:textSize="12sp"
+                    tools:text="/vendor erofs ro" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_firmware_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="@string/firmware_card_cmdline"
                     android:textColor="#767676"
                     android:textSize="12sp" />
@@ -131,10 +209,17 @@
             </LinearLayout>
 
             <Button
-                android:id="@+id/firmware_export"
+                android:id="@+id/firmware_refresh"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
+                android:text="@string/firmware_refresh" />
+
+            <Button
+                android:id="@+id/firmware_export"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
                 android:text="@string/firmware_export" />
 
             <EditText
@@ -178,6 +263,30 @@
                     android:textIsSelectable="true"
                     android:textSize="12sp"
                     tools:text="boot.img" />
+
+                <EditText
+                    android:id="@+id/firmware_hash"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="@string/firmware_hash_hint"
+                    android:inputType="text"
+                    android:maxLines="2" />
+
+                <Button
+                    android:id="@+id/firmware_hash_check"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/firmware_hash_check" />
+
+                <TextView
+                    android:id="@+id/firmware_hash_result"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="#222222"
+                    android:textIsSelectable="true"
+                    android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

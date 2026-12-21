@@ -47,4 +47,18 @@
     <string name="action_nav_back">Назад</string>
     <string name="action_hide_noise">Скрыть loop, ram, zram</string>
     <string name="action_contacs_us">Написать нам</string>
+    <string name="firmware_before_flash">Перед прошивкой</string>
+    <string name="firmware_part_versions">Версии разделов</string>
+    <string name="firmware_mounts">Смонтированные разделы</string>
+    <string name="firmware_refresh">Обновить</string>
+    <string name="firmware_hash_hint">SHA-256 из пакета прошивки</string>
+    <string name="firmware_hash_check">Сверить SHA-256</string>
+    <string name="firmware_hash_empty">Введите SHA-256</string>
+    <string name="firmware_hash_none">Ни один снятый образ не совпал с этим SHA-256</string>
+    <string name="firmware_hash_match">Совпадает %1$s</string>
+    <string name="firmware_versions_same">Версии Android разделов совпадают с system</string>
+    <string name="firmware_versions_differ">Другая версия Android: %1$s</string>
+    <string name="block_search">Поиск раздела</string>
+    <string name="action_current_slot">Только текущий слот</string>
+    <string name="firmware_selinux_denied">нет доступа</string>
 </resources>

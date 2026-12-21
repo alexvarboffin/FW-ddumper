@@ -107,6 +107,29 @@
                 tools:text="Нет доступа к этому каталогу"
                 tools:visibility="visible" />
 
+            <EditText
+                android:id="@+id/block_search"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/block_search"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingStart="12dp"
+                android:paddingLeft="12dp"
+                android:paddingEnd="12dp"
+                android:paddingRight="12dp" />
+
+            <Switch
+                android:id="@+id/switch_current_slot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="12dp"
+                android:paddingLeft="12dp"
+                android:paddingEnd="12dp"
+                android:paddingRight="12dp"
+                android:text="@string/action_current_slot" />
+
             <Switch
                 android:id="@+id/switch_hide_noise"
                 android:layout_width="match_parent"

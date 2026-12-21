@@ -58,4 +58,18 @@
     <string name="action_nav_back">Back</string>
     <string name="action_hide_noise">Hide loop, ram, zram</string>
     <string name="action_contacs_us">Contact us</string>
+    <string name="firmware_before_flash">Before flashing</string>
+    <string name="firmware_part_versions">Partition versions</string>
+    <string name="firmware_mounts">Mounted partitions</string>
+    <string name="firmware_refresh">Refresh</string>
+    <string name="firmware_hash_hint">SHA-256 from the firmware package</string>
+    <string name="firmware_hash_check">Compare SHA-256</string>
+    <string name="firmware_hash_empty">Enter a SHA-256</string>
+    <string name="firmware_hash_none">No saved image matches this SHA-256</string>
+    <string name="firmware_hash_match">Matches %1$s</string>
+    <string name="firmware_versions_same">Partition Android versions match system</string>
+    <string name="firmware_versions_differ">Different Android version: %1$s</string>
+    <string name="block_search">Search partition</string>
+    <string name="action_current_slot">Only current slot</string>
+    <string name="firmware_selinux_denied">no access</string>
 </resources>
